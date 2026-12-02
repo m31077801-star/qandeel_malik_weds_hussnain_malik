@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qandeel Fatima Malik &amp; Hussnain Younis Malik | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-navy-blush">
+
+  <!-- Background Nasheed (Starts at 10s with Smooth Fade-In when Open is clicked) -->
+  <audio id="bg-nasheed" preload="auto" playsinline loop>
+    <source src="./assets/nasheed.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Audio Button -->
+  <button id="audio-toggle" class="audio-btn hidden-ui" type="button" aria-label="Toggle Nasheed">
+    <span id="audio-icon">🔊</span>
+    <span id="audio-label">Nasheed</span>
+  </button>
+
+  <main class="card-stack">
+
+    <!-- ==================== PAGE 1: COVER (BISMILLAH, MONOGRAM, DUA, OPEN) ==================== -->
+    <section id="page1" class="invite-sheet sheet-1">
+      <div class="sheet-1-content">
+        <p class="bismillah-gold">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <div class="gold-swirl-divider">✦ ──────── ❖ ──────── ✦</div>
+
+        <div class="monogram-frame">
+          <img
+            src="./assets/monogram.png"
+            alt="H & A Monogram"
+            class="monogram-img"
+            onerror="this.style.display='none'; document.getElementById('fallback-mono').style.display='block';"
+          />
+          <span id="fallback-mono" class="fallback-mono">H &amp; A</span>
+        </div>
+
+        <p class="quran-verse">رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ</p>
+        <p class="cover-dua">“May Allah bless you both and unite you in goodness”</p>
+
+        <div class="open-row">
+          <span class="side-flourish">❧</span>
+          <button id="open-invite-btn" class="open-medallion-btn" type="button">OPEN</button>
+          <span class="side-flourish">❦</span>
+        </div>
+
+        <p class="with-blessing">With Blessing</p>
+      </div>
+    </section>
+
+    <!-- ==================== UNLOCKED PAGES ==================== -->
+    <div id="unlocked-pages" class="unlocked-wrapper is-locked">
+
+      <!-- PAGE 2: BRIDE SIDE INVITATION & COUPLE / PARENTS -->
+      <section id="page2" class="invite-sheet sheet-2">
+        <div class="sheet-2-grid">
+          <div class="left-arch-col">
+            <p class="arch-top-label">BY THE GRACE OF ALLAH</p>
+            <div class="mini-gold-rule">♥</div>
+            <p class="arch-sub">Together with our family,</p>
+
+            <h1 class="couple-script-navy">Qandeel Fatima Malik</h1>
+            <div class="center-swirl-gold">❖</div>
+            <h1 class="couple-script-navy">Hussnain Younis Malik</h1>
+
+            <p class="arch-invite-line">
+              we joyfully invite you to celebrate their wedding!
+            </p>
+            <div class="mini-gold-rule">♥</div>
+          </div>
+
+          <div class="right-arch-col">
+            <div class="parent-block">
+              <span class="role-caption">Daughter of</span>
+              <p class="father-alex">Naeem Ahmed Malik</p>
+            </div>
+
+            <div class="mini-gold-rule">♥</div>
+
+            <div class="parent-block">
+              <span class="role-caption">Son of</span>
+              <p class="father-alex">Malik Zulifqar</p>
+            </div>
+
+            <p class="side-dua">
+              May Allah always keep you both blessed, happy, and safe.
+            </p>
+
+            <div class="sign-off-block">
+              <span class="with-love-italic">With love,</span>
+              <p class="sign-names-gold">Qandeel &amp; Hussnain</p>
+              <span class="bottom-flourish">❧ ❖ ❦</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: THREE EVENTS (15, 16, 17 MARCH 2027) -->
+      <section id="page3" class="invite-sheet sheet-3">
+        <div class="sheet-3-header">
+          <p class="hadith-quote">
+            The Prophet ﷺ said, “Announce this marriage.”
+          </p>
+          <p class="hadith-ref">JAMI' AT-TIRMIDHI · 1089</p>
+          <p class="events-sub">
+            Your presence and prayers will make our day complete.
+          </p>
+        </div>
+
+        <div class="events-stack">
+          <div class="event-pill">
+            <h3 class="event-script-title">Mehndi</h3>
+            <div class="event-pill-body">
+              <div class="event-dt">
+                <p><strong>Date</strong> · Monday, 15 March 2027</p>
+                <p><strong>Time</strong> · To be announced soon</p>
+              </div>
+              <div class="event-v-divider"></div>
+              <button
+                type="button"
+                class="venue-chip"
+                onclick="alert('Venue for Mehndi will be announced soon InshaAllah.')"
+              >
+                <span class="venue-pin">📍</span>
+                <span class="venue-txt">Venue · To be announced soon<br /><small>View Location on Google Maps ›</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="event-pill">
+            <h3 class="event-script-title">Barat</h3>
+            <div class="event-pill-body">
+              <div class="event-dt">
+                <p><strong>Date</strong> · Tuesday, 16 March 2027</p>
+                <p><strong>Time</strong> · To be announced soon</p>
+              </div>
+              <div class="event-v-divider"></div>
+              <button
+                type="button"
+                class="venue-chip"
+                onclick="alert('Venue for Barat will be announced soon InshaAllah.')"
+              >
+                <span class="venue-pin">📍</span>
+                <span class="venue-txt">Venue · To be announced soon<br /><small>View Location on Google Maps ›</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="event-pill">
+            <h3 class="event-script-title">Walima</h3>
+            <div class="event-pill-body">
+              <div class="event-dt">
+                <p><strong>Date</strong> · Wednesday, 17 March 2027</p>
+                <p><strong>Time</strong> · To be announced soon</p>
+              </div>
+              <div class="event-v-divider"></div>
+              <button
+                type="button"
+                class="venue-chip"
+                onclick="alert('Venue for Walima will be announced soon InshaAllah.')"
+              >
+                <span class="venue-pin">📍</span>
+                <span class="venue-txt">Venue · To be announced soon<br /><small>View Location on Google Maps ›</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="events-footer-sign">
+          With Love,<br />
+          <span>Qandeel &amp; Hussnain</span>
+        </p>
+      </section>
+
+      <!-- PAGE 4: COUNTDOWN & WHATSAPP RSVP (03361882652) -->
+      <section id="page4" class="invite-sheet sheet-4">
+        <div class="countdown-top">
+          <p class="cd-kicker">COUNTING DOWN TO THE BIG DAY</p>
+          <h2 class="save-date-script">Save The Date</h2>
+
+          <div id="countdown" class="cd-boxes">
+            <div class="cd-box"><span id="days">--</span><small>DAYS</small></div>
+            <div class="cd-box"><span id="hours">--</span><small>HOURS</small></div>
+            <div class="cd-box"><span id="minutes">--</span><small>MINS</small></div>
+            <div class="cd-box"><span id="seconds">--</span><small>SECS</small></div>
+          </div>
+
+          <p class="cd-note">Mehndi 15 Mar · Barat 16 Mar · Walima 17 Mar 2027 (Timings &amp; venue soon)</p>
+        </div>
+
+        <div class="rsvp-blush-card">
+          <p class="rsvp-kicker">KINDLY RESPOND</p>
+          <h3 class="rsvp-title">RSVP</h3>
+          <p class="rsvp-sub">Please let us know if you will be joining us</p>
+
+          <form id="rsvp-form" class="rsvp-form">
+            <input
+              type="text"
+              id="guest-name"
+              class="rsvp-input"
+              placeholder="Your Full Name"
+              required
+            />
+
+            <select id="guest-status" class="rsvp-input rsvp-select" aria-label="Attendance Status">
+              <option value="Joyfully Attending (In'sha'Allah)">Joyfully Attending (In'sha'Allah)</option>
+              <option value="Attending Mehndi, Barat & Walima">Attending Mehndi, Barat &amp; Walima</option>
+              <option value="Sending Prayers & Salam">Sending Prayers &amp; Salam</option>
+            </select>
+
+            <button type="submit" class="wa-confirm-btn">
+              <span>CONFIRM VIA WHATSAPP</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- PAGE 5: HUMBLE PRAYER -->
+      <section id="page5" class="invite-sheet sheet-5">
+        <div class="prayer-card-wrap">
+          <div class="prayer-ribbon">A Humble Prayer</div>
+          <div class="gold-swirl-divider small-div">✦ ──── ❖ ──── ✦</div>
+
+          <p class="arabic-nikah-dua">
+            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+          </p>
+
+          <div class="gold-swirl-divider small-div">✦ ──── ❖ ──── ✦</div>
+
+          <p class="english-nikah-dua">
+            “May Allah bless you both, shower His blessings upon you, and unite you together in goodness.”
+          </p>
+
+          <p class="welcome-note">Looking forward to welcoming you</p>
+          <p class="closing-couple-gold">Qandeel &amp; Hussnain</p>
+          <p class="closing-tag">WEDDING INVITATION · BRIDE FAMILY</p>
+
+          <a href="#page1" class="back-top-link">Back to Top ↑</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById("open-invite-btn");
+    const unlockedWrap = document.getElementById("unlocked-pages");
+    const page2 = document.getElementById("page2");
+    const audio = document.getElementById("bg-nasheed");
+    const audioBtn = document.getElementById("audio-toggle");
+    const audioIcon = document.getElementById("audio-icon");
+    const audioLabel = document.getElementById("audio-label");
+    const rsvpForm = document.getElementById("rsvp-form");
+
+    let fadeTimer = null;
+    let isFadingOutAtEnd = false;
+
+    function clearFadeTimer() {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }
+
+    function fadeVolumeTo(targetVol, durationMs = 900, onDone = null) {
+      clearFadeTimer();
+      const startVol = typeof audio.volume === "number" ? audio.volume : 0;
+      const steps = Math.max(1, Math.floor(durationMs / 60));
+      let currentStep = 0;
+
+      fadeTimer = setInterval(() => {
+        if (audio.paused) {
+          clearFadeTimer();
+          return;
+        }
+        currentStep++;
+        const nextVol = startVol + ((targetVol - startVol) * currentStep) / steps;
+        audio.volume = Math.max(0, Math.min(1, Number(nextVol.toFixed(2))));
+
+        if (currentStep >= steps) {
+          clearFadeTimer();
+          audio.volume = targetVol;
+          if (typeof onDone === "function") onDone();
+        }
+      }, 60);
+    }
+
+    function seekNasheedToTen() {
+      try {
+        if (!audio.duration || audio.duration > 10) {
+          audio.currentTime = 10;
+        }
+      } catch (e) {}
+    }
+
+    function startNasheedFadeIn() {
+      if (!audio) return;
+
+      if (!audio.paused) {
+        audioIcon.innerText = "🔊";
+        audioLabel.innerText = "Pause";
+        fadeVolumeTo(0.75, 700);
+        return;
+      }
+
+      audio.volume = 0.05;
+
+      audio.play().then(() => {
+        audioIcon.innerText = "🔊";
+        audioLabel.innerText = "Pause";
+
+        if (audio.readyState >= 1) {
+          seekNasheedToTen();
+        } else {
+          audio.addEventListener("loadedmetadata", seekNasheedToTen, { once: true });
+        }
+
+        fadeVolumeTo(0.75, 1100);
+      }).catch((err) => {
+        console.log("Audio play error:", err);
+        audioIcon.innerText = "🔇";
+        audioLabel.innerText = "Play";
+      });
+    }
+
+    openBtn.addEventListener("click", () => {
+      unlockedWrap.classList.remove("is-locked");
+      unlockedWrap.classList.add("is-open");
+      audioBtn.classList.remove("hidden-ui");
+
+      setTimeout(() => {
+        page2.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+
+      startNasheedFadeIn();
+    });
+
+    audioBtn.addEventListener("click", () => {
+      if (!audio.paused) {
+        audioIcon.innerText = "🔇";
+        audioLabel.innerText = "Play";
+        fadeVolumeTo(0, 450, () => {
+          audio.pause();
+          audio.volume = 0.75;
+        });
+      } else {
+        startNasheedFadeIn();
+      }
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.paused || !audio.duration || isNaN(audio.duration)) return;
+      const remaining = audio.duration - audio.currentTime;
+      if (remaining <= 1.2 && !isFadingOutAtEnd && audio.volume > 0.05) {
+        isFadingOutAtEnd = true;
+        fadeVolumeTo(0.05, 1000);
+      } else if (remaining > 1.5) {
+        isFadingOutAtEnd = false;
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      isFadingOutAtEnd = false;
+      seekNasheedToTen();
+      audio.volume = 0.05;
+      audio.play().then(() => {
+        fadeVolumeTo(0.75, 1000);
+      }).catch(() => {});
+    });
+
+    const targetDate = new Date("2027-03-15T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").innerText = String(days).padStart(2, "0");
+      document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    rsvpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("guest-name").value.trim() || "Guest";
+      const statusVal = document.getElementById("guest-status").value;
+      const msg = `Assalam-o-Alaikum! Mubarak to Qandeel Fatima Malik & Hussnain Younis Malik's wedding. Name: ${nameVal} — ${statusVal}.`;
+      const waUrl = `https://wa.me/923361882652?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
