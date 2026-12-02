@@ -1,0 +1,696 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy-deep: #07192d;
+  --navy-mid: #0d2744;
+  --gold-bright: #e3be76;
+  --gold-warm: #c99b49;
+  --blush-card: rgba(250, 218, 224, 0.92);
+  --blush-pill: rgba(248, 206, 215, 0.9);
+  --ink-navy: #0a2038;
+  --ink-muted: #2d435c;
+  --white-soft: #fff9fa;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background: linear-gradient(180deg, #061424 0%, #0d2744 50%, #05111f 100%);
+  font-family: "Montserrat", sans-serif;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-stack {
+  width: 100%;
+  max-width: 460px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 12px 8px 24px;
+  scroll-snap-type: y proximity;
+}
+
+.unlocked-wrapper.is-locked {
+  display: none;
+}
+
+.unlocked-wrapper.is-open {
+  display: block;
+  animation: fadeInSoft 0.55s ease forwards;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.invite-sheet {
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  max-height: 860px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+}
+
+.invite-sheet:last-child {
+  margin-bottom: 0;
+}
+
+.hidden-ui {
+  display: none !important;
+}
+
+/* Floating Audio Button */
+.audio-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1.5px solid var(--gold-bright);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #091d34, #14365c);
+  color: var(--gold-bright);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ==================== PAGE 1: COVER ==================== */
+.sheet-1 {
+  background-image: url("./assets/front-bg.png");
+}
+
+.sheet-1-content {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.bismillah-gold {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.gold-swirl-divider {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  color: var(--gold-warm);
+  margin: 2px 0;
+}
+
+.small-div {
+  font-size: 0.6rem;
+  margin: 6px 0;
+}
+
+.monogram-frame {
+  width: 148px;
+  height: 148px;
+  margin: 4px 0;
+  padding: 12px;
+  border: 1.5px solid var(--gold-bright);
+  background: rgba(7, 25, 45, 0.72);
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 22px rgba(227, 190, 118, 0.22);
+}
+
+.monogram-img {
+  width: 112%;
+  height: 112%;
+  object-fit: contain;
+  transform: rotate(-45deg);
+  filter: sepia(1) saturate(2.4) brightness(1.12) contrast(1.05);
+}
+
+.fallback-mono {
+  display: none;
+  transform: rotate(-45deg);
+  font-family: "Cinzel", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.quran-verse {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.cover-dua {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--white-soft);
+  margin-bottom: 4px;
+}
+
+.open-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.side-flourish {
+  color: var(--gold-bright);
+  font-size: 1.15rem;
+}
+
+.open-medallion-btn {
+  padding: 9px 26px;
+  border: 2px solid var(--gold-bright);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f9d5dc, #e5aab6);
+  color: var(--ink-navy);
+  font-family: "Cinzel", serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.open-medallion-btn:active {
+  transform: scale(0.96);
+}
+
+.with-blessing {
+  font-family: "Alex Brush", cursive;
+  font-size: 1.55rem;
+  color: var(--gold-bright);
+  margin-top: 4px;
+}
+
+/* ==================== PAGE 2: BRIDE SIDE ARCH LAYOUT ==================== */
+.sheet-2 {
+  background-image: url("./assets/couple-bg.png");
+  padding: 18px 14px;
+}
+
+.sheet-2-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  padding-top: 42px;
+  padding-bottom: 18px;
+}
+
+.left-arch-col {
+  padding: 8px 6px 8px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.arch-top-label {
+  font-family: "Cinzel", serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--white-soft);
+}
+
+.mini-gold-rule {
+  font-size: 0.66rem;
+  color: var(--gold-bright);
+  letter-spacing: 4px;
+  margin: 2px 0;
+}
+
+.arch-sub {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.84rem;
+  color: var(--white-soft);
+  line-height: 1.2;
+}
+
+.couple-script-navy {
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(1.38rem, 4.9vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.center-swirl-gold {
+  color: var(--gold-bright);
+  font-size: 0.9rem;
+  margin: 1px 0;
+}
+
+.arch-invite-line {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--white-soft);
+  margin-top: 2px;
+}
+
+.right-arch-col {
+  padding: 8px 10px 8px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.parent-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.role-caption {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--white-soft);
+}
+
+.father-alex {
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(1.55rem, 5.4vw, 1.95rem);
+  line-height: 1.12;
+  color: var(--white-soft);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.side-dua {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.78rem;
+  line-height: 1.28;
+  color: var(--white-soft);
+  margin-top: 2px;
+}
+
+.sign-off-block {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.with-love-italic {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--white-soft);
+}
+
+.sign-names-gold {
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.32rem;
+  color: var(--gold-bright);
+  line-height: 1.15;
+}
+
+.bottom-flourish {
+  font-size: 0.66rem;
+  color: var(--gold-bright);
+  letter-spacing: 3px;
+  margin-top: 2px;
+}
+
+/* ==================== PAGE 3: THREE EVENTS ==================== */
+.sheet-3 {
+  background-image: url("./assets/events-bg.png");
+  justify-content: space-between;
+  padding: 20px 16px 16px;
+}
+
+.sheet-3-header {
+  width: 86%;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.hadith-quote {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--white-soft);
+}
+
+.hadith-ref {
+  font-family: "Cinzel", serif;
+  font-size: 0.62rem;
+  letter-spacing: 1.4px;
+  color: var(--gold-bright);
+  margin-top: 2px;
+}
+
+.events-sub {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.84rem;
+  color: var(--white-soft);
+  margin-top: 3px;
+}
+
+.events-stack {
+  width: 92%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-pill {
+  background: var(--blush-pill);
+  border: 1.5px solid var(--gold-warm);
+  border-radius: 22px;
+  padding: 8px 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.event-script-title {
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.48rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--ink-navy);
+  border-bottom: 1px solid rgba(201, 155, 73, 0.55);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+
+.event-pill-body {
+  display: grid;
+  grid-template-columns: 1fr 1px 1.05fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-dt p {
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: var(--ink-navy);
+}
+
+.event-v-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(201, 155, 73, 0.7);
+}
+
+.venue-chip {
+  width: 100%;
+  border: 1px solid rgba(10, 32, 56, 0.22);
+  border-radius: 999px;
+  background: rgba(232, 165, 179, 0.78);
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.venue-pin {
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.venue-txt {
+  font-size: 0.58rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ink-navy);
+}
+
+.venue-txt small {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.events-footer-sign {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.84rem;
+  color: var(--white-soft);
+  line-height: 1.2;
+}
+
+.events-footer-sign span {
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+}
+
+/* ==================== PAGE 4: COUNTDOWN & RSVP ==================== */
+.sheet-4 {
+  background-image: url("./assets/rsvp-bg.png");
+  justify-content: space-between;
+  padding: 20px 18px;
+}
+
+.countdown-top {
+  width: 100%;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.cd-kicker {
+  font-family: "Cinzel", serif;
+  font-size: 0.64rem;
+  letter-spacing: 1.5px;
+  color: var(--gold-bright);
+}
+
+.save-date-script {
+  font-family: "Pinyon Script", cursive;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--white-soft);
+  line-height: 1.1;
+  margin: 2px 0 8px;
+}
+
+.cd-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  max-width: 340px;
+  margin: 0 auto 6px;
+}
+
+.cd-box {
+  background: rgba(7, 25, 45, 0.88);
+  border: 1.5px solid var(--gold-bright);
+  border-radius: 10px;
+  padding: 6px 4px;
+}
+
+.cd-box span {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white-soft);
+}
+
+.cd-box small {
+  font-size: 0.56rem;
+  letter-spacing: 0.8px;
+  color: var(--gold-bright);
+}
+
+.cd-note {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--white-soft);
+}
+
+.rsvp-blush-card {
+  width: 92%;
+  background: var(--blush-card);
+  border: 2px solid var(--gold-bright);
+  border-radius: 22px;
+  padding: 14px 16px;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+
+.rsvp-kicker {
+  font-family: "Cinzel", serif;
+  font-size: 0.62rem;
+  letter-spacing: 1.5px;
+  color: var(--ink-navy);
+}
+
+.rsvp-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.45rem;
+  color: var(--ink-navy);
+  line-height: 1.15;
+}
+
+.rsvp-sub {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rsvp-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1.2px solid var(--gold-warm);
+  background: #fff4ec;
+  color: var(--ink-navy);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.76rem;
+  outline: none;
+}
+
+.wa-confirm-btn {
+  margin-top: 2px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-bright);
+  background: linear-gradient(135deg, #e7a7b5, #d4899a);
+  color: var(--ink-navy);
+  font-family: "Cinzel", serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* ==================== PAGE 5: HUMBLE PRAYER ==================== */
+.sheet-5 {
+  background-image: url("./assets/prayer-bg.png");
+}
+
+.prayer-card-wrap {
+  width: 88%;
+  max-width: 340px;
+  text-align: center;
+  padding: 14px 10px;
+}
+
+.prayer-ribbon {
+  display: inline-block;
+  padding: 6px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-bright);
+  background: var(--blush-pill);
+  color: var(--ink-navy);
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.arabic-nikah-dua {
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.75;
+  color: var(--gold-bright);
+}
+
+.english-nikah-dua {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--white-soft);
+  margin-bottom: 12px;
+}
+
+.welcome-note {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.88rem;
+  color: var(--white-soft);
+}
+
+.closing-couple-gold {
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.85rem;
+  color: var(--gold-bright);
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.closing-tag {
+  font-family: "Cinzel", serif;
+  font-size: 0.62rem;
+  letter-spacing: 1.6px;
+  color: var(--gold-warm);
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.back-top-link {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-bright);
+  padding-bottom: 2px;
+}
