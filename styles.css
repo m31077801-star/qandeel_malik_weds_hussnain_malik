@@ -191,7 +191,7 @@ body {
   width: 96%;
   height: 96%;
   object-fit: contain;
-  transform: rotate(-45deg) translate(-3px, -1px);
+  transform: rotate(-45deg) translate(-9px, -1px);
   filter: sepia(1) saturate(2.4) brightness(1.12) contrast(1.05);
 }
 
