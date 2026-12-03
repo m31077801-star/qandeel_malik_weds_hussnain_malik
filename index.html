@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Qandeel Fatima Malik &amp; Hussnain Younis Malik | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="theme-navy-blush">
+<body>
 
   <!-- Background Nasheed (Starts at 10s with Smooth Fade-In when Open is clicked) -->
   <audio id="bg-nasheed" preload="auto" playsinline loop>
@@ -19,16 +19,17 @@
   <!-- Floating Audio Button -->
   <button id="audio-toggle" class="audio-btn hidden-ui" type="button" aria-label="Toggle Nasheed">
     <span id="audio-icon">🔊</span>
-    <span id="audio-label">Nasheed</span>
+    <span id="audio-label">Pause</span>
   </button>
 
-  <main class="card-stack">
-
-    <!-- ==================== PAGE 1: COVER (BISMILLAH, MONOGRAM, DUA, OPEN) ==================== -->
-    <section id="page1" class="invite-sheet sheet-1">
+  <!-- ==================== PAGE 1: COVER (FULLSCREEN OVERLAY UNTIL OPENED) ==================== -->
+  <section id="page1" class="cover-overlay">
+    <div class="invite-sheet sheet-1">
       <div class="sheet-1-content">
-        <p class="bismillah-gold">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
-        <div class="gold-swirl-divider">✦ ──────── ❖ ──────── ✦</div>
+        <div class="cover-top-group">
+          <p class="bismillah-gold">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+          <div class="gold-swirl-divider">✦ ──────── ❖ ──────── ✦</div>
+        </div>
 
         <div class="monogram-frame">
           <img
@@ -40,68 +41,39 @@
           <span id="fallback-mono" class="fallback-mono">H &amp; A</span>
         </div>
 
-        <p class="quran-verse">رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ</p>
-        <p class="cover-dua">“May Allah bless you both and unite you in goodness”</p>
+        <div class="cover-bottom-group">
+          <p class="quran-verse">رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ</p>
+          <p class="cover-dua">“May Allah bless you both and unite you in goodness”</p>
 
-        <div class="open-row">
-          <span class="side-flourish">❧</span>
-          <button id="open-invite-btn" class="open-medallion-btn" type="button">OPEN</button>
-          <span class="side-flourish">❦</span>
+          <div class="open-row">
+            <span class="side-flourish">❧</span>
+            <button id="open-invite-btn" class="open-medallion-btn" type="button">OPEN</button>
+            <span class="side-flourish">❦</span>
+          </div>
+
+          <p class="with-blessing">With Blessing</p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <p class="with-blessing">With Blessing</p>
+  <!-- ==================== MAGNETIC SNAP SCROLL CONTAINER (PAGES 2 TO 5) ==================== -->
+  <main id="snap-viewport" class="snap-viewport is-locked">
+
+    <!-- PAGE 2: STATIC 9:16 COUPLE & PARENTS CARD -->
+    <section id="page2" class="snap-page">
+      <div class="invite-sheet sheet-static">
+        <img
+          src="./assets/couple-card.png"
+          alt="Qandeel Fatima & Hussnain Malik Wedding Invitation"
+          class="full-card-img"
+        />
       </div>
     </section>
 
-    <!-- ==================== UNLOCKED PAGES ==================== -->
-    <div id="unlocked-pages" class="unlocked-wrapper is-locked">
-
-      <!-- PAGE 2: BRIDE SIDE INVITATION & COUPLE / PARENTS -->
-      <section id="page2" class="invite-sheet sheet-2">
-        <div class="sheet-2-grid">
-          <div class="left-arch-col">
-            <p class="arch-top-label">BY THE GRACE OF ALLAH</p>
-            <div class="mini-gold-rule">♥</div>
-            <p class="arch-sub">Together with our family,</p>
-
-            <h1 class="couple-script-navy">Qandeel Fatima Malik</h1>
-            <div class="center-swirl-gold">❖</div>
-            <h1 class="couple-script-navy">Hussnain Younis Malik</h1>
-
-            <p class="arch-invite-line">
-              we joyfully invite you to celebrate their wedding!
-            </p>
-            <div class="mini-gold-rule">♥</div>
-          </div>
-
-          <div class="right-arch-col">
-            <div class="parent-block">
-              <span class="role-caption">Daughter of</span>
-              <p class="father-alex">Naeem Ahmed Malik</p>
-            </div>
-
-            <div class="mini-gold-rule">♥</div>
-
-            <div class="parent-block">
-              <span class="role-caption">Son of</span>
-              <p class="father-alex">Malik Zulifqar</p>
-            </div>
-
-            <p class="side-dua">
-              May Allah always keep you both blessed, happy, and safe.
-            </p>
-
-            <div class="sign-off-block">
-              <span class="with-love-italic">With love,</span>
-              <p class="sign-names-gold">Qandeel &amp; Hussnain</p>
-              <span class="bottom-flourish">❧ ❖ ❦</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 3: THREE EVENTS (15, 16, 17 MARCH 2027) -->
-      <section id="page3" class="invite-sheet sheet-3">
+    <!-- PAGE 3: THREE EVENTS (15, 16, 17 MARCH 2027) -->
+    <section id="page3" class="snap-page">
+      <div class="invite-sheet sheet-3">
         <div class="sheet-3-header">
           <p class="hadith-quote">
             The Prophet ﷺ said, “Announce this marriage.”
@@ -117,7 +89,7 @@
             <h3 class="event-script-title">Mehndi</h3>
             <div class="event-pill-body">
               <div class="event-dt">
-                <p><strong>Date</strong> · Monday, 15 March 2027</p>
+                <p><strong>Date</strong> · Mon, 15 March 2027</p>
                 <p><strong>Time</strong> · To be announced soon</p>
               </div>
               <div class="event-v-divider"></div>
@@ -136,7 +108,7 @@
             <h3 class="event-script-title">Barat</h3>
             <div class="event-pill-body">
               <div class="event-dt">
-                <p><strong>Date</strong> · Tuesday, 16 March 2027</p>
+                <p><strong>Date</strong> · Tue, 16 March 2027</p>
                 <p><strong>Time</strong> · To be announced soon</p>
               </div>
               <div class="event-v-divider"></div>
@@ -155,7 +127,7 @@
             <h3 class="event-script-title">Walima</h3>
             <div class="event-pill-body">
               <div class="event-dt">
-                <p><strong>Date</strong> · Wednesday, 17 March 2027</p>
+                <p><strong>Date</strong> · Wed, 17 March 2027</p>
                 <p><strong>Time</strong> · To be announced soon</p>
               </div>
               <div class="event-v-divider"></div>
@@ -175,10 +147,12 @@
           With Love,<br />
           <span>Qandeel &amp; Hussnain</span>
         </p>
-      </section>
+      </div>
+    </section>
 
-      <!-- PAGE 4: COUNTDOWN & WHATSAPP RSVP (03361882652) -->
-      <section id="page4" class="invite-sheet sheet-4">
+    <!-- PAGE 4: COUNTDOWN & WHATSAPP RSVP (03361882652) -->
+    <section id="page4" class="snap-page">
+      <div class="invite-sheet sheet-4">
         <div class="countdown-top">
           <p class="cd-kicker">COUNTING DOWN TO THE BIG DAY</p>
           <h2 class="save-date-script">Save The Date</h2>
@@ -190,7 +164,7 @@
             <div class="cd-box"><span id="seconds">--</span><small>SECS</small></div>
           </div>
 
-          <p class="cd-note">Mehndi 15 Mar · Barat 16 Mar · Walima 17 Mar 2027 (Timings &amp; venue soon)</p>
+          <p class="cd-note">Mehndi 15 Mar · Barat 16 Mar · Walima 17 Mar 2027</p>
         </div>
 
         <div class="rsvp-blush-card">
@@ -218,39 +192,32 @@
             </button>
           </form>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- PAGE 5: HUMBLE PRAYER -->
-      <section id="page5" class="invite-sheet sheet-5">
-        <div class="prayer-card-wrap">
-          <div class="prayer-ribbon">A Humble Prayer</div>
-          <div class="gold-swirl-divider small-div">✦ ──── ❖ ──── ✦</div>
+    <!-- PAGE 5: STATIC 9:16 HUMBLE PRAYER CARD -->
+    <section id="page5" class="snap-page">
+      <div class="invite-sheet sheet-static">
+        <img
+          src="./assets/prayer-card.png"
+          alt="A Humble Prayer - Qandeel & Hussnain"
+          class="full-card-img"
+        />
+        <button id="back-top-btn" type="button" class="floating-top-btn">
+          Back to Top ↑
+        </button>
+      </div>
+    </section>
 
-          <p class="arabic-nikah-dua">
-            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-          </p>
-
-          <div class="gold-swirl-divider small-div">✦ ──── ❖ ──── ✦</div>
-
-          <p class="english-nikah-dua">
-            “May Allah bless you both, shower His blessings upon you, and unite you together in goodness.”
-          </p>
-
-          <p class="welcome-note">Looking forward to welcoming you</p>
-          <p class="closing-couple-gold">Qandeel &amp; Hussnain</p>
-          <p class="closing-tag">WEDDING INVITATION · BRIDE FAMILY</p>
-
-          <a href="#page1" class="back-top-link">Back to Top ↑</a>
-        </div>
-      </section>
-
-    </div>
   </main>
 
   <script>
+    const page1Cover = document.getElementById("page1");
     const openBtn = document.getElementById("open-invite-btn");
-    const unlockedWrap = document.getElementById("unlocked-pages");
+    const snapViewport = document.getElementById("snap-viewport");
     const page2 = document.getElementById("page2");
+    const backTopBtn = document.getElementById("back-top-btn");
+
     const audio = document.getElementById("bg-nasheed");
     const audioBtn = document.getElementById("audio-toggle");
     const audioIcon = document.getElementById("audio-icon");
@@ -321,23 +288,29 @@
         }
 
         fadeVolumeTo(0.75, 1100);
-      }).catch((err) => {
-        console.log("Audio play error:", err);
+      }).catch(() => {
         audioIcon.innerText = "🔇";
         audioLabel.innerText = "Play";
       });
     }
 
+    // OPEN CLICK: Hide Page 1 completely so scrolling up never brings Page 1 back
     openBtn.addEventListener("click", () => {
-      unlockedWrap.classList.remove("is-locked");
-      unlockedWrap.classList.add("is-open");
+      snapViewport.classList.remove("is-locked");
+      snapViewport.scrollTop = 0;
       audioBtn.classList.remove("hidden-ui");
 
+      page1Cover.classList.add("cover-closing");
       setTimeout(() => {
-        page2.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
+        page1Cover.style.display = "none";
+      }, 450);
 
       startNasheedFadeIn();
+    });
+
+    // Smooth snap back to Page 2 (first inner page)
+    backTopBtn.addEventListener("click", () => {
+      page2.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     audioBtn.addEventListener("click", () => {
@@ -373,6 +346,7 @@
       }).catch(() => {});
     });
 
+    // Countdown to 15 March 2027
     const targetDate = new Date("2027-03-15T00:00:00").getTime();
 
     function updateCountdown() {
@@ -393,6 +367,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    // WhatsApp RSVP (03361882652)
     rsvpForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const nameVal = document.getElementById("guest-name").value.trim() || "Guest";
