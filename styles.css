@@ -376,13 +376,12 @@ body {
 
 .countdown-top {
   position: absolute;
-  top: 10.5%;
+  top: 14.2%;
   left: 50%;
   transform: translateX(-50%);
   width: 82%;
   text-align: center;
 }
-
 .cd-kicker {
   font-family: "Cinzel", serif;
   font-size: 0.56rem;
