@@ -266,7 +266,7 @@ body {
   margin-top: 2px;
 }
 
-/* ==================== PAGE 3: EXACT LOCK ON EVENTS BG ==================== */
+/* ==================== PAGE 3: CLEAN ALIGNMENT ON BLANK EVENTS BG ==================== */
 .sheet-3 {
   background-image: url("./assets/events-bg.png");
   position: relative;
@@ -276,144 +276,95 @@ body {
 
 .sheet-3-header {
   position: absolute;
-  top: 7.5%;
+  top: 19.8%;
   left: 50%;
   transform: translateX(-50%);
-  width: 66%;
+  width: 74%;
   text-align: center;
 }
 
 .hadith-quote {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: 0.78rem;
-  line-height: 1.18;
+  font-size: 0.72rem;
+  line-height: 1.12;
   color: var(--white-soft);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 .hadith-ref {
   font-family: "Cinzel", serif;
-  font-size: 0.48rem;
-  letter-spacing: 1px;
+  font-size: 0.44rem;
+  letter-spacing: 0.9px;
   color: var(--gold-bright);
-  margin-top: 2px;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+  margin-top: 1px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
 }
 
 .events-sub {
   font-family: "Cormorant Garamond", serif;
-  font-size: 0.68rem;
-  line-height: 1.15;
+  font-size: 0.62rem;
+  line-height: 1.1;
   color: var(--white-soft);
-  margin-top: 2px;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  margin-top: 1px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
 }
 
 .events-stack {
   position: absolute;
-  top: 28.5%;
+  top: 29.2%;
   left: 50%;
   transform: translateX(-50%);
-  width: 74%;
-  height: 49%;
+  width: 82%;
+  height: 47.2%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
 }
 
-.event-pill {
-  flex: 1;
-  background: rgba(248, 206, 215, 0.55);
-  border: none;
-  border-radius: 16px;
-  padding: 4px 8px;
-  box-shadow: none;
+.event-slot {
+  height: 31.8%;
+  padding: 4px 14px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .event-script-title {
   font-family: "Pinyon Script", cursive;
-  font-size: 1.18rem;
+  font-size: 1.24rem;
   font-weight: 400;
   line-height: 1;
-  text-align: center;
   color: var(--ink-navy);
-  border-bottom: 1px solid rgba(201, 155, 73, 0.45);
-  padding-bottom: 1px;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
-.event-pill-body {
-  display: grid;
-  grid-template-columns: 1.05fr 1px 1fr;
-  align-items: center;
-  gap: 5px;
-}
-
-.event-dt p {
-  font-size: 0.53rem;
-  line-height: 1.28;
+.event-line {
+  font-size: 0.56rem;
+  line-height: 1.24;
   color: var(--ink-navy);
   white-space: nowrap;
 }
 
-.event-v-divider {
-  width: 1px;
-  height: 22px;
-  background: rgba(201, 155, 73, 0.65);
-}
-
-.venue-chip {
-  width: 100%;
-  border: 1px solid rgba(10, 32, 56, 0.2);
-  border-radius: 999px;
-  background: rgba(232, 165, 179, 0.72);
-  padding: 3px 6px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.venue-pin {
-  font-size: 0.62rem;
-  flex-shrink: 0;
-}
-
-.venue-txt {
-  font-size: 0.49rem;
-  line-height: 1.12;
-  font-weight: 600;
-  color: var(--ink-navy);
-}
-
-.venue-txt small {
-  font-weight: 500;
-  color: var(--ink-muted);
-}
-
 .events-footer-sign {
   position: absolute;
-  bottom: 8.5%;
+  top: 80.2%;
   left: 50%;
   transform: translateX(-50%);
-  width: 60%;
+  width: 65%;
   text-align: center;
   font-family: "Cormorant Garamond", serif;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--white-soft);
-  line-height: 1.1;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  line-height: 1.12;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 .events-footer-sign span {
   font-family: "Pinyon Script", cursive;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   color: var(--gold-bright);
 }
 /* ==================== PAGE 4: EXACT LOCK ON PINK MARBLE FRAME ==================== */
